@@ -4,6 +4,14 @@ Papercut Lyrics adds a docked lyric panel to the right side of Spotify. It shows
 
 It runs as a Spicetify extension. Lyrics come from LRCLIB, with extra fallbacks for synced and plain lyrics. Songs without a strict match show "NO LYRICS FOUND" instead of unrelated lyrics.
 
+## Transitions and visuals
+
+Each line enters with one of ten cut styles: cut, snap, band, stamp, punch, slice, curtain, rise, glint and unfold.
+
+Many line changes use a camera sweep instead. There are twelve sweep moves: whip, orbit, push, rise, crane, swing, spiral, dolly, drift, barrel, swoop and drop. Each sweep also moves the light effects on the panel: a soft flare, angled streaks and a bloom highlight.
+
+When a cut switches between a light and a dark theme, the colour change uses a soft fade or a lighter wipe. This avoids harsh dark/light flashes and keeps the words readable. Song changes use the cover and title card, so the next song starts smoothly.
+
 ## Images
 
 ![Dark ink theme](images/ink.jpg)
