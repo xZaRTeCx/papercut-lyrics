@@ -1,16 +1,17 @@
 # Papercut Lyrics
 
-Papercut Lyrics adds a docked lyric panel to the right side of Spotify. It shows the current song with a kinetic type film look: big words, cut and camera-sweep transitions, colour themes that follow the music, and a calm sheet for lyrics without timing.
+Papercut Lyrics is a Spicetify extension that puts a lyrics panel on the right side of Spotify. The words fill the panel, stack vertically, and change with the song. Each line has one of ten cut styles or one of twelve camera sweep moves. Colors follow the music.
 
-It runs as a Spicetify extension. Lyrics come from LRCLIB, with extra fallbacks for synced and plain lyrics. Songs without a strict match show "NO LYRICS FOUND" instead of unrelated lyrics.
+Lyrics come from LRCLIB, with fallbacks for synced and plain lyrics. If there is no close match, the panel shows "NO LYRICS FOUND" instead of lyrics from a different song. Lyrics without timestamps open as a plain scrollable page.
 
-## Transitions and visuals
+## What it does
 
-Each line enters with one of ten cut styles: cut, snap, band, stamp, punch, slice, curtain, rise, glint and unfold.
-
-Many line changes use a camera sweep instead. There are twelve sweep moves: whip, orbit, push, rise, crane, swing, spiral, dolly, drift, barrel, swoop and drop. Each sweep also moves the light effects on the panel: a soft flare, angled streaks and a bloom highlight.
-
-When a cut switches between a light and a dark theme, the colour change uses a soft fade or a lighter wipe. This avoids harsh dark/light flashes and keeps the words readable. Song changes use the cover and title card, so the next song starts smoothly.
+- Stacks lyric words vertically, up to five rows in the Spotify side panel and four rows in the wide view. This keeps the text large.
+- Uses ten cut styles: cut, snap, band, stamp, punch, slice, curtain, rise, glint, and unfold.
+- Uses twelve camera sweep moves: whip, orbit, push, rise, crane, swing, spiral, dolly, drift, barrel, swoop, and drop.
+- Adds a lens flare, speed streaks, and a soft glow during sweeps. Cut scenes get a slow light sheen behind the words.
+- Fades the background when switching between a light and a dark theme, so there is no harsh flash.
+- Shows the cover and title card at the end of a song, so the next song starts from the same image.
 
 ## Images
 
@@ -33,6 +34,6 @@ When a cut switches between a light and a dark theme, the colour change uses a s
 
 ## Files
 
-- `papercut-lyrics.js` — the built extension for Spicetify.
-- `extension-source.js` — the extension bridge source that is built together with the lyric engine.
-- `images/` — panel screenshots from real Spotify playback.
+- `papercut-lyrics.js`: the built extension for Spicetify.
+- `extension-source.js`: the extension bridge source that gets built together with the lyric engine.
+- `images/`: panel screenshots from real Spotify playback.
