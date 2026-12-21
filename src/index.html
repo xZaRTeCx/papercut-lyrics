@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'">
+  <title>Papercut Lyrics</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" data-view="home" data-theme="paper">
+
+  <!-- ░░ TOP CHROME ░░ -->
+  <header id="topbar">
+    <div class="top-left">
+      <span id="top-artist">PAPERCUT</span>
+      <span class="slash">/</span>
+      <span id="top-title">KINETIC LYRICS</span>
+    </div>
+    <div class="top-center">
+      <span class="top-mark">◆</span>
+      <span id="top-mode">TYPE IN MOTION</span>
+      <span class="top-mark">◆</span>
+    </div>
+    <div class="top-right">
+      <button id="btn-title" class="top-btn" type="button" title="Back to title screen (T)">TITLE</button>
+      <span id="top-source" class="top-source"></span>
+      <span id="top-time">00:00.00</span>
+    </div>
+  </header>
+
+  <!-- ░░ STAGE ░░ -->
+  <main id="stage">
+    <div id="bg-prev" class="bg-layer"></div>
+    <div id="bg-current" class="bg-layer"></div>
+
+    <div id="decor" aria-hidden="true">
+      <div class="grid"></div>
+      <div class="ghost-track"><div id="ghost" class="ghost"></div></div>
+      <div class="ghost-track"><div id="ghost2" class="ghost ghost--fill"></div></div>
+      <div class="shapes">
+        <span id="shape-bar" class="shape shape-bar"></span>
+        <span id="shape-block" class="shape shape-block"></span>
+        <span id="shape-line" class="shape shape-line"></span>
+      </div>
+    </div>
+
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+    <div id="scene" aria-live="polite"></div>
+    <div id="static-lyrics" class="static-lyrics" hidden>
+      <div id="static-lyrics-inner" class="static-lyrics-inner"></div>
+    </div>
+    <div id="stage-bloom" aria-hidden="true"></div>
+
+    <div class="frame-ticks" aria-hidden="true">
+      <span class="tick tick-tl"></span>
+      <span class="tick tick-tr"></span>
+      <span class="tick tick-bl"></span>
+      <span class="tick tick-br"></span>
+      <span class="crosshair">+</span>
+      <span class="side-label side-left">KINETIC LYRIC FILM</span>
+      <span class="side-label side-right">FRAME BY FRAME</span>
+    </div>
+
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div id="wipe" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+
+    <!-- HOME / DROP ZONE -->
+    <section id="home" aria-label="Start">
+      <div class="home-copy">
+        <div class="home-kicker"><span class="pulse-dot"></span> KINETIC LYRIC PLAYER <span class="kicker-rule"></span> 01</div>
+        <h1 class="home-title">
+          <span class="ht-row ht-row-1">YOUR SONG</span>
+          <span class="ht-row ht-row-2"><em>IN</em> <span class="ht-outline">MOTION</span></span>
+        </h1>
+        <p class="home-sub">Open any audio file. Synced lyrics become a full-screen type film with hard cuts, sweeping camera moves, big words and real sound.</p>
+        <div class="home-actions">
+          <button id="btn-pick" class="btn btn-primary btn-hero" type="button">
+            <span class="btn-arrow">→</span>
+            <span class="btn-copy"><b>CHOOSE A SONG</b><small>MP3 · WAV · M4A · FLAC · OGG</small></span>
+          </button>
+          <button id="btn-demo" class="btn btn-ghost btn-hero" type="button">
+            <span class="btn-copy"><b>PLAY THE DEMO</b><small>NO FILE NEEDED</small></span>
+            <span class="btn-arrow">↗</span>
+          </button>
+        </div>
+        <form id="song-search-form" class="home-search" autocomplete="off">
+          <div class="search-row">
+            <input id="song-search-input" type="search" placeholder="Or search any song or artist" aria-label="Search songs" spellcheck="false">
+            <button id="btn-search" class="btn btn-primary btn-small" type="submit">SEARCH</button>
+          </div>
+          <div class="search-cookie-row">
+            <button id="btn-cookies" class="cookie-btn" type="button" title="Use a cookies.txt file from a signed-in browser so YouTube downloads work">YOUTUBE COOKIES: OFF</button>
+            <button id="btn-cookies-clear" class="cookie-btn cookie-btn-quiet" type="button" hidden>REMOVE</button>
+            <button id="btn-sc-filter" class="cookie-btn" type="button" title="Hide or show SoundCloud results">SOUNDCLOUD: SHOWN</button>
+          </div>
+          <div id="song-progress" class="search-progress" hidden>
+            <div class="search-progress-head">
+              <span id="song-progress-label">DOWNLOADING…</span>
+              <span id="song-progress-note" class="search-progress-note">MP3 320 KBPS</span>
+            </div>
+            <div class="search-progress-bar"><span id="song-progress-fill"></span></div>
+          </div>
+          <div id="song-results" class="search-results" hidden></div>
+        </form>
+        <div class="home-foot">
+          <span>OR DRAG &amp; DROP A FILE ANYWHERE</span>
+          <span class="home-foot-sep">/</span>
+          <span>LYRICS FOUND AUTOMATICALLY</span>
+        </div>
+      </div>
+      <div class="home-specimen" aria-hidden="true">
+        <div class="specimen-card">
+          <span class="spec-top">SPECIMEN 01</span>
+          <span class="spec-word">LIVE</span>
+          <span class="spec-word spec-word-outline">LOUD</span>
+          <span class="spec-bar"></span>
+          <span class="spec-note">EVERY LINE GETS ITS OWN FRAME</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYER LOADING OVERLAY -->
+    <div id="loading" class="loading" hidden>
+      <div class="loading-inner">
+        <span class="loading-kicker">TUNING THE FRAME</span>
+        <span class="loading-title">FINDING <em>LYRICS</em></span>
+        <div class="loading-bar"><span></span></div>
+      </div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div id="controls" aria-label="Playback controls">
+      <div class="seek-row">
+        <span id="time-current" class="mono-time">0:00</span>
+        <input id="seek" class="range seek" type="range" min="0" max="100" step="0.01" value="0" aria-label="Seek">
+        <span id="time-total" class="mono-time">0:00</span>
+      </div>
+      <div class="ctl-row">
+        <div class="ctl-group">
+          <button id="btn-prev-line" class="ctl" type="button" title="Previous lyric ([)" aria-label="Previous lyric">
+            <svg viewBox="0 0 24 24"><path d="M5 5h2.2v14H5zM19 5.4v13.2L9.2 12z"/></svg>
+          </button>
+          <button id="btn-play" class="ctl ctl-play" type="button" title="Play / pause (Space)" aria-label="Play or pause">
+            <svg class="ico-play" viewBox="0 0 24 24"><path d="M7.5 4.2 19.5 12l-12 7.8z"/></svg>
+            <svg class="ico-pause" viewBox="0 0 24 24"><path d="M6.2 4.5h4.1v15H6.2zM13.7 4.5h4.1v15h-4.1z"/></svg>
+          </button>
+          <button id="btn-next-line" class="ctl" type="button" title="Next lyric (])" aria-label="Next lyric">
+            <svg viewBox="0 0 24 24"><path d="M16.8 5H19v14h-2.2zM5 5.4l9.8 6.6L5 18.6z"/></svg>
+          </button>
+          <span class="ctl-divider"></span>
+          <button id="btn-offset-down" class="ctl ctl-text" type="button" title="Show lyrics 0.2s earlier">−0.2s</button>
+          <span id="ctl-offset" class="ctl-readout" title="Lyric sync offset">OFFSET 0.0s</span>
+          <button id="btn-offset-up" class="ctl ctl-text" type="button" title="Show lyrics 0.2s later">+0.2s</button>
+        </div>
+
+        <div class="ctl-group ctl-group-right">
+          <span id="lyric-chip" class="lyric-chip" title="Lyric source">SYNCED</span>
+          <button id="btn-mute" class="ctl" type="button" title="Mute (M)" aria-label="Mute">
+            <svg class="ico-vol" viewBox="0 0 24 24"><path d="M4 9.2h3.8L12.5 5v14l-4.7-4.2H4zm11.2-1.4a5.6 5.6 0 0 1 0 8.4l-1.2-1.4a3.8 3.8 0 0 0 0-5.6zm2.5-2.6a9.2 9.2 0 0 1 0 13.6l-1.2-1.4a7.4 7.4 0 0 0 0-10.8z"/></svg>
+            <svg class="ico-muted" viewBox="0 0 24 24"><path d="M4 9.2h3.8L12.5 5v14l-4.7-4.2H4zm11 1.3 1.5-1.5 5.2 5.2-1.5 1.5-5.2-5.2zm5.2-1.5 1.5 1.5-5.2 5.2-1.5-1.5z"/></svg>
+          </button>
+          <input id="volume" class="range volume" type="range" min="0" max="1" step="0.01" value="0.10" aria-label="Volume">
+          <span class="ctl-divider"></span>
+          <button id="btn-lyrics" class="ctl ctl-text ctl-wide" type="button" title="Edit or search lyrics (L)">LYRICS</button>
+          <button id="btn-change" class="ctl ctl-text ctl-wide" type="button" title="Choose another song (O)">CHANGE SONG</button>
+          <button id="btn-fullscreen" class="ctl" type="button" title="Fullscreen (F)" aria-label="Fullscreen">
+            <svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- LYRICS PANEL -->
+    <div id="lyric-panel" class="modal" hidden>
+      <div class="modal-backdrop" data-close-panel></div>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="panel-heading">
+        <button class="modal-close" type="button" data-close-panel aria-label="Close lyrics panel">×</button>
+        <div class="modal-kicker">LYRIC CONTROL <span id="panel-track-label"></span></div>
+        <h2 id="panel-heading">WRONG <em>WORDS?</em></h2>
+        <p id="lyric-status" class="modal-status">Search again or paste your own lyrics.</p>
+
+        <div class="panel-grid">
+          <label class="field">
+            <span>ARTIST</span>
+            <input id="field-artist" type="text" autocomplete="off" spellcheck="false" placeholder="Artist name">
+          </label>
+          <label class="field">
+            <span>SONG TITLE</span>
+            <input id="field-title" type="text" autocomplete="off" spellcheck="false" placeholder="Song title">
+          </label>
+        </div>
+        <div class="panel-inline">
+          <button id="btn-lookup" class="btn btn-primary btn-small" type="button">FIND SYNCED LYRICS</button>
+          <span id="lookup-note" class="panel-note">Uses the free LRCLIB database.</span>
+        </div>
+
+        <div class="panel-divider"><span>OR PASTE YOUR OWN</span></div>
+
+        <textarea id="lyrics-input" spellcheck="false" placeholder="[00:12.40] First line of the song&#10;[00:16.10] Second line of the song&#10;&#10;Plain lyrics also work. They will be timed across the track automatically."></textarea>
+        <p class="panel-tip"><b>Best sync:</b> paste LRC lines with <code>[mm:ss.xx]</code> timestamps. Lines without timestamps are spaced across the full song. Use <code>♪</code> for instrumental breaks.</p>
+
+        <div class="panel-actions">
+          <div class="offset-box">
+            <span class="offset-label">SYNC OFFSET</span>
+            <button id="panel-offset-minus" class="mini-btn" type="button">− 0.2s</button>
+            <b id="panel-offset-value">0.0s</b>
+            <button id="panel-offset-plus" class="mini-btn" type="button">+ 0.2s</button>
+            <button id="panel-offset-reset" class="mini-btn mini-btn-quiet" type="button">RESET</button>
+          </div>
+          <button id="btn-apply-lyrics" class="btn btn-primary btn-small" type="button">APPLY LYRICS</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- DROP OVERLAY -->
+    <div id="drop-overlay" aria-hidden="true">
+      <div class="drop-box">
+        <span class="drop-plus">+</span>
+        <span class="drop-title">DROP IT <em>HERE</em></span>
+        <span class="drop-sub">RELEASE TO OPEN THE TRACK</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ░░ BOTTOM CHROME ░░ -->
+  <footer id="bottombar">
+    <div id="bottom-progress"><span id="bottom-progress-fill"></span></div>
+    <div id="bottom-current">CHOOSE A SONG TO BEGIN</div>
+    <div id="waveform" aria-hidden="true"></div>
+    <div id="line-counter">00 / 00</div>
+  </footer>
+
+  <audio id="audio" preload="auto"></audio>
+</div>
+<script src="lyrics.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,6 +1,11 @@
 # Papercut Lyrics
 
-Papercut Lyrics is a Spicetify extension that puts a lyrics panel on the right side of Spotify. The words fill the panel, stack vertically, and change with the song. Each line has one of ten cut styles or one of twelve camera sweep moves. Colors follow the music.
+Papercut Lyrics is a lyrics player for Spotify. It comes in two parts:
+
+- A Spicetify extension that puts a lyrics panel over the Spotify main view and right sidebar.
+- A desktop app that shows the same animated lyrics in its own window.
+
+The words fill the panel, stack vertically, and change with the song. Each line has one of ten cut styles or one of twelve camera sweep moves. Colors follow the music.
 
 Lyrics come from LRCLIB, with fallbacks for synced and plain lyrics. If there is no close match, the panel shows "NO LYRICS FOUND" instead of lyrics from a different song. Lyrics without timestamps open as a plain scrollable page.
 
@@ -23,17 +28,31 @@ Lyrics come from LRCLIB, with fallbacks for synced and plain lyrics. If there is
 
 ![Alternate red theme](images/red.jpg)
 
-## Install
+## Desktop app
+
+The desktop app runs with Electron.
+
+1. Run `npm install`.
+2. Run `npm start` to open the app.
+3. Run `npm run pack` to build it into `release/Papercut Lyrics-win32-x64`. After that, `Start Papercut Lyrics.bat` opens the built app.
+
+## Install the Spotify extension
 
 1. Install [Spicetify](https://spicetify.app/).
-2. Copy `papercut-lyrics.js` into your Spicetify Extensions folder:
+2. Copy `spicetify/papercut-lyrics.js` into your Spicetify Extensions folder and keep the name `papercut-lyrics.js`:
    - Windows: `%APPDATA%\spicetify\Extensions\papercut-lyrics.js`
    - Linux/macOS: `~/.config/spicetify/Extensions/papercut-lyrics.js`
 3. Run `spicetify config extensions papercut-lyrics.js` and then `spicetify apply`.
 4. Restart Spotify and click the Papercut Lyrics button next to the Lyrics button in the playbar.
 
+To rebuild the extension from the sources, run `node spicetify/build.js`. Add `--install` to also copy the built file into your Spicetify Extensions folder.
+
 ## Files
 
-- `papercut-lyrics.js`: the built extension for Spicetify.
-- `extension-source.js`: the extension bridge source that gets built together with the lyric engine.
+- `main.js`, `preload.js`: the Electron desktop app.
+- `src/`: the lyric engine, styles, lyrics parser, demo page, and app shell shared by both versions.
+- `spicetify/papercut-lyrics.js`: the built extension for Spicetify.
+- `spicetify/extension-source.js`: the extension bridge source that gets built together with the lyric engine.
+- `spicetify/build.js`: builds the extension from `src/` and `assets/`.
+- `assets/`: fonts and the app icon.
 - `images/`: panel screenshots from real Spotify playback.

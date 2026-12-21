@@ -1,0 +1,21 @@
+{
+  "name": "papercut-lyrics",
+  "productName": "Papercut Lyrics",
+  "version": "1.0.0",
+  "description": "A desktop kinetic-typography lyric video player for any song.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-packager . \"Papercut Lyrics\" --platform=win32 --arch=x64 --out=release --overwrite --asar --prune=true --icon=assets/icon.ico --ignore=\"^/release$\" --ignore=\"^/scripts$\" --ignore=\"^/spicetify$\" --ignore=\"^/\\.freebuff$\""
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "music-metadata": "^11.9.0",
+    "youtube-dl-exec": "^3.1.20"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "electron": "^38.2.0"
+  }
+}
